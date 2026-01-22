@@ -27,6 +27,15 @@ function createGrid(size) {
         // divs should only exist in predefined container only
         gridContainer.appendChild(column);
     }
+
+    function displayDimensions() {
+        let dimensionBox = document.querySelector('.dimension');
+        let dimension = document.createElement('span');
+        dimension.textContent = size +'x'+ size;
+        dimensionBox.appendChild(dimension);
+    }
+
+    displayDimensions()
 }
 
 createGrid(16);
