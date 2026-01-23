@@ -38,4 +38,23 @@ function createGrid(size) {
     displayDimensions()
 }
 
-createGrid(16);
+createGrid(32);
+
+let rowNodeList = document.querySelectorAll('.row');
+rowNodeList.forEach(row => row.addEventListener('mousemove', function() {
+    row.classList.add('grid-effect')
+}))
+
+function eraser() {
+    let rowNodeList = document.querySelectorAll('.row');
+    for (let row of rowNodeList) {
+        if(row.classList.contains('grid-effect')) {
+            row.classList.remove('grid-effect');
+        }
+    }
+}
+
+const eraserBtn = document.querySelector('#eraser');
+eraserBtn.addEventListener('click', ()=> eraser());
+
+
