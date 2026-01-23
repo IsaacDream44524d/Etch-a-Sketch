@@ -40,21 +40,40 @@ function createGrid(size) {
 
 createGrid(32);
 
+let color = document.querySelector('#color-panel');
+let randomColor = true;
+
+
 let rowNodeList = document.querySelectorAll('.row');
 rowNodeList.forEach(row => row.addEventListener('mousemove', function() {
-    row.classList.add('grid-effect')
+    //row.classList.add('grid-effect')
+    row.style.backgroundColor = getRandomRgbColor()
+    
 }))
 
 function eraser() {
     let rowNodeList = document.querySelectorAll('.row');
     for (let row of rowNodeList) {
-        if(row.classList.contains('grid-effect')) {
-            row.classList.remove('grid-effect');
-        }
+        row.style.backgroundColor = '';
     }
 }
 
 const eraserBtn = document.querySelector('#eraser');
 eraserBtn.addEventListener('click', ()=> eraser());
+
+function getRandomRgbColor() {
+    function randomInteger(max) {
+        return Math.floor(Math.random() * (max+1));
+    }
+
+    let r = randomInteger(255);
+    let g = randomInteger(255);
+    let b = randomInteger(255);
+
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
+
+
 
 
