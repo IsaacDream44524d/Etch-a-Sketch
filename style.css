@@ -10,6 +10,7 @@ body {
     align-items: center;
     justify-content: center;
     height: 100vh;
+    cursor: url('/icons/cursor\ \(2\).png'), auto;
 }
 
 #sketch-pad {
@@ -63,4 +64,12 @@ span {
 .grid-effect {
     background-color: red;
     border: 0.1px solid black;
+}
+
+.custom-cursor {
+    cursor: url('icons/painting-brush.png'), auto;
+}
+
+.top-container {
+    display: flex;
 }
