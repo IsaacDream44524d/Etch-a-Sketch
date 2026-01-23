@@ -1,7 +1,17 @@
 const gridContainer = document.querySelector('#sketch-pad');
+const brush = document.querySelector('#brush')
+const eraserBtn = document.querySelector('#eraser');
 
 // the fixed size for the sketch pad 600px
 const GRID_SIZE = 500;
+
+
+brush.addEventListener('click', function () {
+    gridContainer.classList.toggle('custom-cursor')
+})
+eraserBtn.addEventListener('click', () => eraser());
+
+
 
 // to create the framework, defined by size
 // size defines how many squares per side
@@ -27,29 +37,12 @@ function createGrid(size) {
         // divs should only exist in predefined container only
         gridContainer.appendChild(column);
     }
-
-    function displayDimensions() {
-        let dimensionBox = document.querySelector('.dimension');
-        let dimension = document.createElement('span');
-        dimension.textContent = size +'x'+ size;
-        dimensionBox.appendChild(dimension);
-    }
-
-    displayDimensions()
 }
 
-createGrid(32);
-
-let color = document.querySelector('#color-panel');
-let randomColor = true;
-
-
-let rowNodeList = document.querySelectorAll('.row');
-rowNodeList.forEach(row => row.addEventListener('mousemove', function() {
-    //row.classList.add('grid-effect')
-    row.style.backgroundColor = getRandomRgbColor()
-    
-}))
+function displayDimensions(size) {
+    let dimension = document.querySelector('.size');
+    dimension.textContent = size + 'x' + size;
+}
 
 function eraser() {
     let rowNodeList = document.querySelectorAll('.row');
@@ -58,12 +51,9 @@ function eraser() {
     }
 }
 
-const eraserBtn = document.querySelector('#eraser');
-eraserBtn.addEventListener('click', ()=> eraser());
-
 function getRandomRgbColor() {
     function randomInteger(max) {
-        return Math.floor(Math.random() * (max+1));
+        return Math.floor(Math.random() * (max + 1));
     }
 
     let r = randomInteger(255);
@@ -73,7 +63,23 @@ function getRandomRgbColor() {
     return `rgb(${r}, ${g}, ${b})`;
 }
 
+function enableDrawing() {
+    const rowNodeList = document.querySelectorAll('.row');
 
+    rowNodeList.forEach(row => {
+        row.addEventListener('mousemove', () => {
+            row.style.backgroundColor = getRandomRgbColor();
+        });
+    });
+}
+
+slider.oninput = function () {
+    let value = this.value;
+
+    createGrid(value);
+    displayDimensions(value);
+    enableDrawing();
+}
 
 
 
