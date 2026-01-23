@@ -10,7 +10,7 @@ brush.addEventListener('click', function () {
     gridContainer.classList.toggle('custom-cursor')
 })
 eraserBtn.addEventListener('click', () => eraser());
-
+createGrid(1)
 
 
 // to create the framework, defined by size

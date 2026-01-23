@@ -72,4 +72,16 @@ span {
 
 .top-container {
     display: flex;
+    gap: 200px;
 }
+
+#slider {
+    transform: rotate(270deg);
+    width: 200px;
+    transform-origin: center;
+    background: transparent;
+    outline: none;
+    position: fixed;
+    top: 40%;
+}
+
