@@ -7,7 +7,7 @@ This project is focused more on **learning and functionality** than visual perfe
 
 ---
 
-## 🚀 Features
+##  Features
 
 - Draw by hovering over sketch cells
 - Grid created dynamically with JavaScript
@@ -16,7 +16,16 @@ This project is focused more on **learning and functionality** than visual perfe
 
 ---
 
-## 🛠️ Technologies Used
+## FEATURES TO ADD LATER DURING MY COARSE OF LEARNING
+- User should use eraser to clear specific areas NOT just the whole pad
+- Color palette generator
+- Brush thickness and saturation control
+- Color saturation control
+- eraser thickness control
+
+---
+
+## Technologies Used
 
 - HTML
 - CSS (Flexbox)
