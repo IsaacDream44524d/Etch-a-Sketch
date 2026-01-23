@@ -45,6 +45,11 @@ button {
     cursor: pointer;
 }
 
+button:hover {
+    background-color: wheat;
+    border: 2px solid white;
+}
+
 span {
     font-size: 15px;
 }
@@ -53,4 +58,9 @@ span {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.grid-effect {
+    background-color: red;
+    border: 0.1px solid black;
 }
