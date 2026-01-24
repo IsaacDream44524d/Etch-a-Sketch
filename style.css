@@ -66,10 +66,6 @@ span {
     border: 0.1px solid black;
 }
 
-.custom-cursor {
-    cursor: url('icons/painting-brush.png'), auto;
-}
-
 .top-container {
     display: flex;
     gap: 200px;
