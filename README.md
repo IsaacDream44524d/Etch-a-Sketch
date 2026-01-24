@@ -7,7 +7,7 @@ This project is focused more on **learning and functionality** than visual perfe
 
 ---
 
-##  Features
+## Features
 
 - Draw by hovering over sketch cells
 - Grid created dynamically with JavaScript
