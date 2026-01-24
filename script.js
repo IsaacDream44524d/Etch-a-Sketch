@@ -1,13 +1,21 @@
 const gridContainer = document.querySelector('#sketch-pad');
-const brush = document.querySelector('#brush')
+const brush = document.querySelector('#brush');
+const pencil = document.querySelector('#pencil');
 const eraserBtn = document.querySelector('#eraser');
+const color = document.querySelector('#color-panel');
 
 // the fixed size for the sketch pad 600px
 const GRID_SIZE = 500;
 
+// buttons states
+let colorMode = 'random';
+const fixedColor = 'red'
 
 brush.addEventListener('click', function () {
-    gridContainer.classList.toggle('custom-cursor')
+    alert('Feature Not Added Yet, I Dont Know How To Implement It As Of Now')
+})
+pencil.addEventListener('click', function () {
+    alert('Feature Not Added Yet, I Dont Know How To Implement It As Of Now')
 })
 eraserBtn.addEventListener('click', () => eraser());
 createGrid(1)
@@ -66,11 +74,33 @@ function getRandomRgbColor() {
 function enableDrawing() {
     const rowNodeList = document.querySelectorAll('.row');
 
-    rowNodeList.forEach(row => {
-        row.addEventListener('mousemove', () => {
-            row.style.backgroundColor = getRandomRgbColor();
-        });
-    });
+    function colorBtnMode() {
+        if (colorMode === 'random') {
+            colorMode = 'fixed';
+            color.style.backgroundColor = 'wheat';
+            color.style.borderColor = 'white';
+            rowNodeList.forEach(row => {
+                row.addEventListener('mousemove', () => {
+                    row.style.backgroundColor = getRandomRgbColor();
+                    //row.style.border = 'none'
+                });
+            })
+        }
+
+        else {
+            colorMode = 'random';
+            color.style.backgroundColor = '#D6BFA6';
+            color.style.borderColor = 'black';
+            rowNodeList.forEach(row => {
+                row.addEventListener('mousemove', () => {
+                    row.style.backgroundColor = fixedColor;
+                });
+            })
+
+        }
+    }
+
+    color.addEventListener('click', ()=> colorBtnMode())
 }
 
 slider.oninput = function () {
